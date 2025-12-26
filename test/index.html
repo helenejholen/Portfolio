@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do liste</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+<div class="container">
+    <h1 id="title"> To-do liste </h1>
+<form>
+    <label for="fornavn"> Fornavn: </label><br>
+    <input type="text" id="fornavn" name="fornavn" placeholder="Fornavnet ditt"><br>
+    <label for="etternavn"> Etternavn </label><br>
+    <input type="text" id="etternavn" name="etternavn" placeholder="Etternavnet ditt"><br>
+    <button id="addNavn">OK</button>
+</form>
+
+    <form>
+        <label for="gjoremal"> Legg til gjøremål:</label><br>
+        <input type="text" id="gjoremal" name="gjoremal">
+        <button id="addGjoremal">Legg til</button>
+    </form>
+    <ul id="toDoList"></ul>
+</div>
+
+</body>
+</html>
