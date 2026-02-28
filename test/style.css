@@ -1,5 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+}
+
+.container {
+    width: 320px;
+    margin: 60px auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4f46e5;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+/* Liste */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+/* Ett gjøremål */
+li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+/* Checkbox */
+li input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Tekst */
+li span {
+    flex: 1;
+}
+
+/* Ferdig gjøremål */
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* Slett-knapp */
+li button {
+    background-color: #ef4444;
+    padding: 4px 8px;
+}
+
+li button:hover {
+    background-color: #dc2626;
+}
+
 #toDoList {
-    list-style-type: none;
+list-style-type: none;
 }
 
 .completed {

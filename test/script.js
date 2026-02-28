@@ -62,5 +62,14 @@ function addTask(event){
 
     // 4. Tøm inputfeltet
     task.value = "";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "X";
+
+    deleteBtn.addEventListener("click", () => {
+        toDoList.removeChild(li);
+    });
+
+    li.appendChild(deleteBtn);
 }
 
