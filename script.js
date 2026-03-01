@@ -22,6 +22,22 @@ document.querySelectorAll('.timeline-item').forEach((item, i) => {
     item.style.transitionDelay = `${i * 80}ms`;
 });
 
+// === Hamburger Menu ===
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navMenu.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navMenu.classList.remove('open');
+    });
+});
+
 // === Skill Dropdowns ===
 document.querySelectorAll('.skill-tag').forEach(tag => {
     tag.addEventListener('click', () => {
