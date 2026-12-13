@@ -1,12 +1,14 @@
+import { profil } from '../data/profil'
 
 function Footer() {
-  return (
-    <footer className="bg-dark text-light py-4">
-      <div className="container text-center">
-        <p className="mb-0">&copy; {new Date().getFullYear()} Helene Johansen Holen. All rights reserved.</p>
-      </div>
-    </footer>
-  )
+    return (
+        <footer className="site-footer">
+            <p>
+                © {new Date().getFullYear()} {profil.navn} · Bygget med React og TypeScript ·{' '}
+                <a href={profil.kildekode}>Se kildekoden</a>
+            </p>
+        </footer>
+    )
 }
 
 export default Footer
