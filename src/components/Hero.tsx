@@ -9,7 +9,7 @@ function Hero() {
             <Container className="hero-content">
                 <img src={profile} alt="Portrett av Helene" className="hero-img rounded-circle mb-4" width={180} height={180} />
                 <h1>{profil.navn}</h1>
-                <p className="hero-subtitle">Utvikler med hjerte for frontend og brukeropplevelse</p>
+                <p className="hero-subtitle">Fullstackutvikler med hjerte for gode brukeropplevelser</p>
                 <p className="hero-tagline">
                     Jeg studerer anvendt datateknologi ved OsloMet og jobber med hele stacken,
                     men trives best der kode møter brukere. Ferdig utdannet våren 2027.
