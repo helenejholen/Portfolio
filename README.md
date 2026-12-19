@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+# Portefølje – Helene Johansen Holen
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personlig porteføljeside bygget med React, TypeScript og Vite.
 
-Currently, two official plugins are available:
+**Se siden:** https://helenejholen.github.io/Portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Siden har seksjoner for om meg, ferdigheter, prosjekter og kontakt, og en knapp for å laste ned CV-en min.
 
-## React Compiler
+## Teknologi
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 og TypeScript
+- Vite
+- React Bootstrap / Bootstrap 5
+- ESLint
+- GitHub Actions og GitHub Pages for publisering
 
-## Expanding the ESLint configuration
+## Kjør lokalt
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Krever Node.js 22 eller nyere.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Åpne adressen som vises i terminalen (vanligvis http://localhost:5173/Portfolio/).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Kommando          | Hva den gjør                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`     | Starter utviklingsserver med hot reload        |
+| `npm run build`   | Typesjekker og bygger siden til `dist/`        |
+| `npm run preview` | Viser den bygde siden lokalt                   |
+| `npm run lint`    | Kjører ESLint                                  |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Struktur
 
 ```
+public/            Statiske filer (favicon, delingsbilde, CV)
+src/
+  components/      Én komponent per seksjon (Hero, About, Skills, Projects, Contact …)
+  data/            Innholdet på siden: profil, prosjekter, ferdigheter, utdanning, erfaring
+  hooks/           useFadeIn – animasjon når seksjoner kommer inn i bildet
+  types/           TypeScript-typer for innholdet
+```
+
+Det meste av teksten på siden ligger i `src/data/`. Du kan endre innholdet der uten å røre komponentene.
+
+## Publisering
+
+Hver push til `main` bygger siden og publiserer den på GitHub Pages
+(se `.github/workflows/deploy.yml`). Lint og bygg må gå gjennom før siden publiseres.
