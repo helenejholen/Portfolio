@@ -15,7 +15,8 @@ function About() {
                 <div className="about-text fade-in">
                     <p>
                         Jeg kom til teknologien via en omvei. Først tok jeg en bachelor i bioteknologi,
-                        og ved siden av har jeg jobbet som personlig assistent, i dyreklinikk, i barnehage
+                        men jeg fant ut at jeg heller vil jobbe praktisk med å skape løsninger. 
+                        Underveis har jeg jobbet som personlig assistent, i dyreklinikk, i barnehage
                         og i butikk. Felles for alle jobbene er at det handler om å forstå hva andre
                         mennesker trenger, ofte uten at de sier det rett ut.
                     </p>
@@ -24,7 +25,11 @@ function About() {
                         ved OsloMet lærer jeg både frontend, backend og UX/UI. Jeg vil gjerne jobbe med
                         hele stacken, men det er i møtet mellom kode og brukere jeg trives aller best.
                     </p>
-                    {/* TODO: 2–3 setninger om hobbyene dine, f.eks. <p>På fritiden …</p> */}
+                    <p>
+                        På fritiden er jeg aktiv, mest med styrketrening og løping. Jeg er også glad i å lage
+                        ting med hendene, så jeg strikker og hekler, og vil gjerne lære meg mer om grafisk
+                        design. I helgene blir det ofte kafébesøk eller koselige kvelder med venner og familie.
+                    </p>
                 </div>
 
                 <div className="timeline-grid">
