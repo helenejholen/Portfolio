@@ -1,25 +1,21 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Personal portfolio site: React + TypeScript + Vite with React Bootstrap. Live at https://helenejholen.github.io/Portfolio/.
 
-## Project Overview
+## Content vs. code
 
-This is a personal portfolio repository containing a vanilla HTML/CSS/JavaScript to-do list application. There is no build system, package manager, or framework — all files are plain static web files.
+Page text lives in `src/data/` (profil, prosjekter, ferdigheter, utdanning, erfaring), typed by `src/types/`. Change content there; components in `src/components/` only render it.
 
-## Running the App
+Some UI is data-driven and hides itself when its data is empty: the Projects section and its menu item appear only when `prosjekter` has entries, and the «Last ned CV» button appears only when `profil.cv` is set.
 
-Open `test/index.html` directly in a browser. No server or build step is required.
+## Paths
 
-## Architecture
+Vite `base` is `/Portfolio/` (GitHub Pages subpath). Link files in `public/` with `` `${import.meta.env.BASE_URL}file` `` so they resolve in both dev and production. The CV is `public/Helene-Holen-CV.pdf`.
 
-The app lives entirely in `test/`:
+## Deploy
 
-- `index.html` — Structure: a name-entry form that personalizes the list title, and a task-entry form that appends items to a `<ul>`
-- `script.js` — All interactivity via vanilla DOM manipulation. Two main flows:
-  1. Name form (`addNavn` button) → updates `<h1>` title with the user's full name
-  2. Task form (`addGjoremal` button) → creates `<li>` elements with a checkbox (toggles `.completed` strike-through), a text `<span>`, and a delete button
-- `style.css` — Styles scoped to `.container`, `li`, and state class `.completed`
+Every push to `main` runs `.github/workflows/deploy.yml`: `npm run lint`, then `npm run build`, then publish to GitHub Pages. Run both locally before pushing to `main`; a failure blocks the deploy. Day-to-day work happens on the `react` branch and reaches `main` by PR.
 
-## Language Note
+## Language
 
-The UI and code comments are in Norwegian (e.g., `fornavn` = first name, `etternavn` = last name, `gjøremål` = task/to-do item).
+UI text, code comments and commit messages are in Norwegian (e.g. `prosjekter` = projects, `ferdigheter` = skills, `erfaring` = experience).
