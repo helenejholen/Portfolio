@@ -5,8 +5,7 @@ export const profil = {
     linkedin: 'https://www.linkedin.com/in/helene-johansen-holen',
     kildekode: 'https://github.com/helenejholen/Portfolio',
     /**
-     * Sett til 'cv.pdf' når filen ligger i public/cv.pdf.
-     * Så lenge den er null, vises ikke «Last ned CV»-knappen.
+     * Filnavn i public/. Sett til null for å skjule «Last ned CV»-knappen.
      */
-    cv: null as string | null,
+    cv: 'Helene-Holen-CV.pdf' as string | null,
 }
